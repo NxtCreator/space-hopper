@@ -1,6 +1,17 @@
 [gd_scene format=3 uid="uid://mcqawrbus1kd"]
 
 [ext_resource type="Script" uid="uid://chxv58dgra6j7" path="res://scripts/main.gd" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://srofjbqgejsg" path="res://scripts/planet.gd" id="2_0wfyh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_62jd7"]
+radius = 50.0
 
 [node name="Main" type="Node2D" unique_id=178725788]
 script = ExtResource("1_o5qli")
+
+[node name="Planet" type="StaticBody2D" parent="." unique_id=487007636]
+position = Vector2(579, 324)
+script = ExtResource("2_0wfyh")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet" unique_id=584918265]
+shape = SubResource("CircleShape2D_62jd7")
