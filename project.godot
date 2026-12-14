@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="Space Hopper"
+run/main_scene="uid://mcqawrbus1kd"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

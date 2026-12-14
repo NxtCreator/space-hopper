@@ -4,11 +4,15 @@
 [ext_resource type="Script" uid="uid://srofjbqgejsg" path="res://scripts/planet.gd" id="2_0wfyh"]
 [ext_resource type="Script" uid="uid://de0doyyub2w2o" path="res://scripts/ball.gd" id="3_sugp2"]
 
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qktli"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_62jd7"]
 radius = 50.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qktli"]
 radius = 150.0
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_62jd7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s0rbt"]
 
@@ -17,6 +21,7 @@ script = ExtResource("1_o5qli")
 
 [node name="Planet" type="StaticBody2D" parent="." unique_id=487007636]
 position = Vector2(579, 324)
+physics_material_override = SubResource("PhysicsMaterial_qktli")
 script = ExtResource("2_0wfyh")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Planet" unique_id=584918265]
@@ -33,6 +38,7 @@ shape = SubResource("CircleShape2D_qktli")
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=666095839]
 position = Vector2(579, 200)
+physics_material_override = SubResource("PhysicsMaterial_62jd7")
 script = ExtResource("3_sugp2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1663657515]
