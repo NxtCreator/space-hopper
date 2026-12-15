@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://chxv58dgra6j7" path="res://scripts/main.gd" id="1_o5qli"]
 [ext_resource type="PackedScene" uid="uid://cki77lrldej2m" path="res://scenes/planet.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://de0doyyub2w2o" path="res://scripts/ball.gd" id="3_sugp2"]
+[ext_resource type="Script" uid="uid://bq6vbsu51luly" path="res://scripts/stars.gd" id="4_jyhfs"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_62jd7"]
 
@@ -29,3 +30,7 @@ visible = false
 shape = SubResource("CircleShape2D_s0rbt")
 
 [node name="Camera2D" type="Camera2D" parent="Ball" unique_id=1833007412]
+position_smoothing_enabled = true
+
+[node name="Stars" type="Node2D" parent="." unique_id=1416859954]
+script = ExtResource("4_jyhfs")
