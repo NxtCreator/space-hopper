@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://cki77lrldej2m"]
+
+[ext_resource type="Script" uid="uid://srofjbqgejsg" path="res://scripts/planet.gd" id="1_cktii"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qktli"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_qktli"]
+radius = 150.0
+
+[node name="Planet" type="StaticBody2D" unique_id=1239107455]
+physics_material_override = SubResource("PhysicsMaterial_qktli")
+script = ExtResource("1_cktii")
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=113677570]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=412911854]
+gravity_space_override = 1
+gravity_point = true
+gravity_point_center = Vector2(0, 0)
+gravity_direction = Vector2(0, 0)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1955017378]
+shape = SubResource("CircleShape2D_qktli")

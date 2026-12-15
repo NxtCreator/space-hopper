@@ -1,13 +1,8 @@
 [gd_scene format=3 uid="uid://mcqawrbus1kd"]
 
 [ext_resource type="Script" uid="uid://chxv58dgra6j7" path="res://scripts/main.gd" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://srofjbqgejsg" path="res://scripts/planet.gd" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cki77lrldej2m" path="res://scenes/planet.tscn" id="2_sugp2"]
 [ext_resource type="Script" uid="uid://de0doyyub2w2o" path="res://scripts/ball.gd" id="3_sugp2"]
-
-[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qktli"]
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_qktli"]
-radius = 150.0
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_62jd7"]
 
@@ -16,21 +11,11 @@ radius = 150.0
 [node name="Main" type="Node2D" unique_id=178725788]
 script = ExtResource("1_o5qli")
 
-[node name="Planet" type="StaticBody2D" parent="." unique_id=487007636]
+[node name="Planet" parent="." unique_id=1239107455 instance=ExtResource("2_sugp2")]
 position = Vector2(579, 324)
-physics_material_override = SubResource("PhysicsMaterial_qktli")
-script = ExtResource("2_0wfyh")
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Planet" unique_id=1544970556]
-
-[node name="Area2D" type="Area2D" parent="Planet" unique_id=546280025]
-gravity_space_override = 1
-gravity_point = true
-gravity_point_center = Vector2(0, 0)
-gravity_direction = Vector2(0, 0)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet/Area2D" unique_id=287441261]
-shape = SubResource("CircleShape2D_qktli")
+[node name="Planet2" parent="." unique_id=1751754106 instance=ExtResource("2_sugp2")]
+position = Vector2(927, 179)
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=666095839]
 position = Vector2(579, 200)
