@@ -12,15 +12,18 @@
 script = ExtResource("1_o5qli")
 
 [node name="Planet" parent="." unique_id=1239107455 instance=ExtResource("2_sugp2")]
-position = Vector2(579, 324)
+position = Vector2(553, 362)
+planet_size = 2.0
 
 [node name="Planet2" parent="." unique_id=1751754106 instance=ExtResource("2_sugp2")]
-position = Vector2(927, 179)
+position = Vector2(921, 223)
+planet_size = 0.5
 
 [node name="Ball" type="RigidBody2D" parent="." unique_id=666095839]
-position = Vector2(579, 200)
+position = Vector2(734, 292)
 physics_material_override = SubResource("PhysicsMaterial_62jd7")
 script = ExtResource("3_sugp2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1663657515]
+visible = false
 shape = SubResource("CircleShape2D_s0rbt")

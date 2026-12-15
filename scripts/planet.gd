@@ -1,5 +1,7 @@
 extends StaticBody2D
 
+@export var planet_size := 1.0
+
 var points := PackedVector2Array([
 	Vector2(-20, -60),
 	Vector2(20, -60),
@@ -16,5 +18,6 @@ var points := PackedVector2Array([
 ])
 
 func _draw() -> void:
+	scale = Vector2.ONE * planet_size
 	draw_colored_polygon(points, Color.LIGHT_GRAY)
 	$CollisionShape2D.polygon = points
