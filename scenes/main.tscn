@@ -6,9 +6,6 @@
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_qktli"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_62jd7"]
-radius = 50.0
-
 [sub_resource type="CircleShape2D" id="CircleShape2D_qktli"]
 radius = 150.0
 
@@ -24,8 +21,7 @@ position = Vector2(579, 324)
 physics_material_override = SubResource("PhysicsMaterial_qktli")
 script = ExtResource("2_0wfyh")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Planet" unique_id=584918265]
-shape = SubResource("CircleShape2D_62jd7")
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="Planet" unique_id=1544970556]
 
 [node name="Area2D" type="Area2D" parent="Planet" unique_id=546280025]
 gravity_space_override = 1
