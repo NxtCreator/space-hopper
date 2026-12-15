@@ -1,5 +1,13 @@
 extends RigidBody2D
 
+var drag_start := Vector2.ZERO
+
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, 10, Color.ORANGE_RED)
 	#linear_velocity = Vector2(100, 0)
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		drag_start = get_global_mouse_position()
+	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
+		print(drag_start - get_global_mouse_position(), (drag_start - get_global_mouse_position()).length())
