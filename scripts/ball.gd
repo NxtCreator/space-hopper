@@ -23,3 +23,8 @@ func _input(event: InputEvent) -> void:
 		hop.limit_length(max_drag)
 		apply_central_impulse(hop * hop_strength)
 		$AimIndicator.visible = false
+
+func _process(delta: float) -> void:
+	if dragging:
+		hop = drag_start - get_global_mouse_position()
+		print(rad_to_deg(hop.angle()))
