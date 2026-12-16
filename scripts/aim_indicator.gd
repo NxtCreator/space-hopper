@@ -6,5 +6,8 @@ var chevron := PackedVector2Array([
 	Vector2(19, 8),
 ])
 
+func _ready() -> void:
+	visible = false
+
 func _draw() -> void:
 	draw_polyline(chevron, Color.GREEN, 3.0)
