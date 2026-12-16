@@ -18,11 +18,13 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		dragging = false
 		hop = drag_start - get_global_mouse_position()
-		hop.limit_length(max_drag)
+		hop = hop.limit_length(max_drag)
 		apply_central_impulse(hop * hop_strength)
 		$AimIndicator.visible = false
 
 func _process(_delta: float) -> void:
 	if dragging:
 		hop = drag_start - get_global_mouse_position()
+		hop = hop.limit_length(max_drag)
 		$AimIndicator.global_rotation =  hop.angle()
+		$AimIndicator.power = hop.length() / max_drag

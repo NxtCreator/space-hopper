@@ -1,5 +1,7 @@
 extends Node2D
 
+var power := 0.0
+
 var chevron := PackedVector2Array([
 	Vector2(19, -8),
 	Vector2(29, 0),
