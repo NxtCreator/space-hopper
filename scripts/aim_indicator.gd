@@ -1,6 +1,9 @@
 extends Node2D
 
-var power := 0.0
+var power := 0.0:
+	set(value):
+		power = value
+		queue_redraw()
 
 var chevron := PackedVector2Array([
 	Vector2(19, -8),
@@ -12,4 +15,9 @@ func _ready() -> void:
 	visible = false
 
 func _draw() -> void:
-	draw_polyline(chevron, Color.GREEN, 3.0)
+	var count = 1 + int(power * 3)
+	
+	for i in range(count):
+		draw_set_transform(Vector2(i * 14, 0))
+		draw_polyline(chevron, Color.GREEN, 3.0)
+	draw_set_transform(Vector2.ZERO)
