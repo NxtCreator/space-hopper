@@ -2,6 +2,7 @@ extends RigidBody2D
 
 var hop := Vector2.ZERO
 @export var hop_strength := 4
+@export var max_drag := 200.0
 var drag_start := Vector2.ZERO
 
 func _draw() -> void:
@@ -13,4 +14,5 @@ func _input(event: InputEvent) -> void:
 		drag_start = get_global_mouse_position()
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		hop = drag_start - get_global_mouse_position()
+		hop.limit_length(max_drag)
 		apply_central_impulse(hop * hop_strength)
