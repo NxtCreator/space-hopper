@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://2gwtgw5xteto"]
+
+[ext_resource type="Script" uid="uid://byhl27qlkw2kj" path="res://scripts/aim_indicator.gd" id="1_fp6sk"]
+
+[node name="AimIndicator" type="Node2D" unique_id=1023652242]
+script = ExtResource("1_fp6sk")
