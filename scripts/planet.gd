@@ -23,11 +23,18 @@ var planetRects := [
 	Rect2(-60, -20, 120, 40)
 ]
 
+
 func _ready() -> void:
 	scale = Vector2.ONE * planet_size
-	$CollisionShape2D.polygon = points
+	#$CollisionShape2D.polygon = points
 	$Area2D.gravity = base_gravity * planet_size
 	
+	for rect in planetRects:
+		var shape := RectangleShape2D.new()
+		shape.size = rect.size
+		var col := CollisionShape2D.new()
+		col.shape = shape
+		add_child(col)
 
 func _draw() -> void:
 	#draw_colored_polygon(points, Color.LIGHT_GRAY)
