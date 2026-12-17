@@ -4,6 +4,12 @@ var power := 0.0:
 	set(value):
 		power = value
 		queue_redraw()
+var colors := [
+	Color.PALE_GREEN,
+	Color.YELLOW,
+	Color.ORANGE_RED,
+	Color.CRIMSON
+]
 
 var chevron := PackedVector2Array([
 	Vector2(19, -8),
@@ -19,5 +25,5 @@ func _draw() -> void:
 	
 	for i in range(count):
 		draw_set_transform(Vector2(i * 14, 0))
-		draw_polyline(chevron, Color.GREEN, 3.0)
+		draw_polyline(chevron, colors[i], 3.0)
 	draw_set_transform(Vector2.ZERO)
