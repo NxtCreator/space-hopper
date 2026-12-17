@@ -11,8 +11,6 @@ radius = 150.0
 physics_material_override = SubResource("PhysicsMaterial_qktli")
 script = ExtResource("1_cktii")
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=113677570]
-
 [node name="Area2D" type="Area2D" parent="." unique_id=412911854]
 gravity_space_override = 1
 gravity_point = true
