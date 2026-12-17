@@ -27,4 +27,3 @@ func _process(_delta: float) -> void:
 		var hop = get_hop()
 		$AimIndicator.global_rotation =  hop.angle()
 		$AimIndicator.power = hop.length() / max_drag
-		print("power: ",$AimIndicator.power)
