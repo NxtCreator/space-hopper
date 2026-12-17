@@ -18,8 +18,11 @@ var points := PackedVector2Array([
 	Vector2(-20, -20)
 ])
 
-func _draw() -> void:
+func _ready() -> void:
 	scale = Vector2.ONE * planet_size
-	draw_colored_polygon(points, Color.LIGHT_GRAY)
 	$CollisionShape2D.polygon = points
 	$Area2D.gravity = base_gravity * planet_size
+	
+
+func _draw() -> void:
+	draw_colored_polygon(points, Color.LIGHT_GRAY)
