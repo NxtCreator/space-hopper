@@ -1,7 +1,8 @@
-extends StaticBody2D
+extends AnimatableBody2D
 
 @export var planet_size := 1.0
 @export var base_gravity := 980.0
+@export var rotation_speed := 0.1
 
 
 var planetRects := [
@@ -27,3 +28,6 @@ func _ready() -> void:
 func _draw() -> void:
 	for rect in planetRects:
 		draw_rect(rect, Color.LIGHT_GRAY)
+
+func _physics_process(delta: float) -> void:
+	rotation += rotation_speed * delta
