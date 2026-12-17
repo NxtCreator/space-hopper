@@ -38,5 +38,5 @@ position_smoothing_enabled = true
 [node name="StarLayer" type="CanvasLayer" parent="." unique_id=1753511178]
 layer = -10
 
-[node name="Stars" type="Node2D" parent="." unique_id=1416859954]
+[node name="Stars" type="Node2D" parent="StarLayer" unique_id=1416859954]
 script = ExtResource("4_jyhfs")

@@ -3,10 +3,11 @@ extends Node2D
 var stars: Array[Vector2] = []
 
 func _ready() -> void:
-	for i in range(1000):
-		var star := Vector2(randf_range(-2000, 2000), randf_range(-2000, 2000))
+	var screen_size = get_viewport_rect().size
+	for i in range(150):
+		var star := Vector2(randf_range(0, screen_size.x), randf_range(0, screen_size.y))
 		stars.append(star)
 
 func _draw() -> void:
-	for i in stars:
-		draw_circle(i, 2, Color.WHITE)
+	for star in stars:
+		draw_circle(star, 2, Color.WHITE)
