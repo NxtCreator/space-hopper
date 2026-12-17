@@ -15,7 +15,7 @@ func _ready() -> void:
 	visible = false
 
 func _draw() -> void:
-	var count = 1 + int(power * 3)
+	var count := clampi(ceili(power * 4.0), 1, 4)
 	
 	for i in range(count):
 		draw_set_transform(Vector2(i * 14, 0))
