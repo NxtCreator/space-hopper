@@ -18,6 +18,11 @@ var points := PackedVector2Array([
 	Vector2(-20, -20)
 ])
 
+var planetRects := [
+	Rect2(-20, -60, 40, 120),
+	Rect2(-60, -20, 120, 40)
+]
+
 func _ready() -> void:
 	scale = Vector2.ONE * planet_size
 	$CollisionShape2D.polygon = points
@@ -25,4 +30,6 @@ func _ready() -> void:
 	
 
 func _draw() -> void:
-	draw_colored_polygon(points, Color.LIGHT_GRAY)
+	#draw_colored_polygon(points, Color.LIGHT_GRAY)
+	for rect in planetRects:
+		draw_rect(rect, Color.LIGHT_GRAY)
