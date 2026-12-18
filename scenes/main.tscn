@@ -28,6 +28,8 @@ planet_size = 0.5
 [node name="Ball" type="RigidBody2D" parent="." unique_id=666095839]
 position = Vector2(740, 271)
 physics_material_override = SubResource("PhysicsMaterial_62jd7")
+contact_monitor = true
+max_contacts_reported = 4
 script = ExtResource("3_sugp2")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1663657515]
@@ -60,3 +62,5 @@ initial_velocity_max = 10.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
 color_ramp = SubResource("Gradient_o6xl0")
+
+[connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]

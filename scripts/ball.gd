@@ -27,3 +27,7 @@ func _process(_delta: float) -> void:
 		var hop = get_hop()
 		$AimIndicator.global_rotation =  hop.angle()
 		$AimIndicator.power = hop.length() / max_drag
+
+
+func _on_body_entered(body: Node) -> void:
+	print(body.name)
