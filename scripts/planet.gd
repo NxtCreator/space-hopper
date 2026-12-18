@@ -4,8 +4,8 @@ extends AnimatableBody2D
 @export var base_gravity := 980.0
 @export var rotation_speed := 0.1
 
-
-var planetRects := [
+@export var points: PackedVector2Array
+@export var planetRects: Array[Rect2] = [
 	# tall rect
 	Rect2(-20, -60, 40, 120),
 	# wide rect

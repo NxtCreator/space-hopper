@@ -69,6 +69,7 @@ emitting = false
 amount = 60
 lifetime = 3.0
 one_shot = true
+speed_scale = 1.5
 explosiveness = 1.0
 spread = 180.0
 gravity = Vector2(0, 0)
