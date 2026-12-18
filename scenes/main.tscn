@@ -39,4 +39,10 @@ position_smoothing_enabled = true
 layer = -10
 
 [node name="Stars" type="Node2D" parent="StarLayer" unique_id=1416859954]
+visible = false
 script = ExtResource("4_jyhfs")
+
+[node name="StarParticles" type="CPUParticles2D" parent="StarLayer" unique_id=2073076998]
+amount = 150
+scale_amount_min = 2.0
+scale_amount_max = 4.0
