@@ -43,6 +43,10 @@ visible = false
 script = ExtResource("4_jyhfs")
 
 [node name="StarParticles" type="CPUParticles2D" parent="StarLayer" unique_id=2073076998]
+position = Vector2(576, 324)
 amount = 150
+emission_shape = 3
+emission_rect_extents = Vector2(576, 324)
+gravity = Vector2(0, 0)
 scale_amount_min = 2.0
 scale_amount_max = 4.0
