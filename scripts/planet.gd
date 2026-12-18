@@ -24,6 +24,11 @@ func _ready() -> void:
 		col.shape = shape
 		col.position = rect.get_center()
 		add_child(col)
+		
+	if points.size() >= 3:
+		var collision_poly = CollisionPolygon2D.new()
+		collision_poly.polygon = points
+		add_child(collision_poly)
 
 func _draw() -> void:
 	for rect in planetRects:
