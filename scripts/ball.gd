@@ -30,4 +30,5 @@ func _process(_delta: float) -> void:
 
 
 func _on_body_entered(body: Node) -> void:
-	print(body.name)
+	if body.is_in_group("goal"):
+		print("Goal Reached!")
