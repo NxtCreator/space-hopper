@@ -10,6 +10,10 @@
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_s0rbt"]
 
+[sub_resource type="Gradient" id="Gradient_o6xl0"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
 [node name="Main" type="Node2D" unique_id=178725788]
 script = ExtResource("1_o5qli")
 
@@ -55,3 +59,4 @@ initial_velocity_min = 2.0
 initial_velocity_max = 10.0
 scale_amount_min = 2.0
 scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_o6xl0")
