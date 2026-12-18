@@ -2,4 +2,6 @@
 
 [ext_resource type="PackedScene" uid="uid://cki77lrldej2m" path="res://scenes/planet.tscn" id="1_77v0e"]
 
-[node name="Planet" unique_id=432135301 groups=["goal"] instance=ExtResource("1_77v0e")]
+[node name="GoalPlanet" unique_id=432135301 groups=["goal"] instance=ExtResource("1_77v0e")]
+points = PackedVector2Array(-40, 40, 0, -50, 40, 40)
+planetRects = Array[Rect2]([])

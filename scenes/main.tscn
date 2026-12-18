@@ -5,6 +5,7 @@
 [ext_resource type="Script" uid="uid://de0doyyub2w2o" path="res://scripts/ball.gd" id="3_sugp2"]
 [ext_resource type="Script" uid="uid://bq6vbsu51luly" path="res://scripts/stars.gd" id="4_jyhfs"]
 [ext_resource type="PackedScene" uid="uid://2gwtgw5xteto" path="res://scenes/aim_indicator.tscn" id="4_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://bvg3t52kf2nmk" path="res://scenes/goal_planet.tscn" id="6_tefeu"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_62jd7"]
 
@@ -79,5 +80,8 @@ scale_amount_min = 3.0
 scale_amount_max = 3.0
 anim_speed_min = 0.7
 anim_speed_max = 0.7
+
+[node name="GoalPlanet" parent="." unique_id=432135301 instance=ExtResource("6_tefeu")]
+position = Vector2(752, 451)
 
 [connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]
