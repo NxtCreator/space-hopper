@@ -5,6 +5,7 @@
 
 [node name="GoalPlanet" unique_id=432135301 groups=["goal"] instance=ExtResource("1_77v0e")]
 script = ExtResource("2_4f2bj")
+ring_gap = 1.0
 points = PackedVector2Array(-35, -60, 35, -60, 35, -35, 60, -35, 60, 35, 35, 35, 35, 60, -35, 60, -35, 35, -60, 35, -60, -35, -35, -35)
 planetRects = Array[Rect2]([])
 
@@ -21,5 +22,5 @@ initial_velocity_min = 40.0
 initial_velocity_max = 40.0
 radial_accel_min = 20.0
 radial_accel_max = 20.0
-scale_amount_min = 20.0
-scale_amount_max = 20.0
+scale_amount_min = 15.0
+scale_amount_max = 15.0
