@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cwyg74c6i25bm"]
+
+[ext_resource type="Script" uid="uid://chxv58dgra6j7" path="res://scripts/main.gd" id="1_ne2mo"]
+[ext_resource type="PackedScene" uid="uid://cki77lrldej2m" path="res://scenes/planet.tscn" id="2_6cvei"]
+[ext_resource type="Script" uid="uid://de0doyyub2w2o" path="res://scripts/ball.gd" id="3_que50"]
+[ext_resource type="PackedScene" uid="uid://2gwtgw5xteto" path="res://scenes/aim_indicator.tscn" id="4_hey2k"]
+[ext_resource type="Script" uid="uid://bq6vbsu51luly" path="res://scripts/stars.gd" id="5_172wr"]
+[ext_resource type="PackedScene" uid="uid://bvg3t52kf2nmk" path="res://scenes/goal_planet.tscn" id="6_g2hoc"]
+[ext_resource type="Script" uid="uid://b5xc2e3q77nsw" path="res://scripts/camera_rig.gd" id="7_fldb1"]
+[ext_resource type="PackedScene" uid="uid://clh2th8n1meq1" path="res://scenes/level_complete.tscn" id="8_guvtl"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_62jd7"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_s0rbt"]
+
+[sub_resource type="Gradient" id="Gradient_o6xl0"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.5882353, 1, 1, 1, 0)
+
+[node name="Main" type="Node2D" unique_id=178725788]
+script = ExtResource("1_ne2mo")
+
+[node name="Planet" parent="." unique_id=1239107455 instance=ExtResource("2_6cvei")]
+position = Vector2(339, 447)
+planet_size = 2.0
+
+[node name="Planet2" parent="." unique_id=1751754106 instance=ExtResource("2_6cvei")]
+position = Vector2(614, 305)
+planet_size = 0.5
+
+[node name="Planet3" parent="." unique_id=432135301 instance=ExtResource("2_6cvei")]
+position = Vector2(405, 78)
+planet_size = 0.5
+
+[node name="Planet4" parent="." unique_id=670295673 instance=ExtResource("2_6cvei")]
+position = Vector2(585, 123)
+planet_size = 0.5
+
+[node name="Ball" type="RigidBody2D" parent="." unique_id=666095839]
+position = Vector2(292, 371)
+physics_material_override = SubResource("PhysicsMaterial_62jd7")
+contact_monitor = true
+max_contacts_reported = 4
+script = ExtResource("3_que50")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ball" unique_id=1663657515]
+visible = false
+shape = SubResource("CircleShape2D_s0rbt")
+
+[node name="AimIndicator" parent="Ball" unique_id=1023652242 instance=ExtResource("4_hey2k")]
+
+[node name="StarLayer" type="CanvasLayer" parent="." unique_id=1753511178]
+layer = -10
+
+[node name="Stars" type="Node2D" parent="StarLayer" unique_id=1416859954]
+visible = false
+script = ExtResource("5_172wr")
+
+[node name="StarParticles" type="CPUParticles2D" parent="StarLayer" unique_id=2073076998]
+position = Vector2(576, 324)
+amount = 150
+lifetime = 6.0
+preprocess = 6.0
+randomness = 0.5
+emission_shape = 3
+emission_rect_extents = Vector2(576, 324)
+gravity = Vector2(0, 0)
+initial_velocity_min = 2.0
+initial_velocity_max = 10.0
+scale_amount_min = 2.0
+scale_amount_max = 4.0
+color_ramp = SubResource("Gradient_o6xl0")
+
+[node name="GoalPlanet" parent="." unique_id=1423704334 instance=ExtResource("6_g2hoc")]
+position = Vector2(875, 111)
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1833007412 node_paths=PackedStringArray("target")]
+visible = false
+position = Vector2(740, 271)
+script = ExtResource("7_fldb1")
+target = NodePath("../Ball")
+
+[node name="LevelComplete" parent="." unique_id=1033612337 instance=ExtResource("8_guvtl")]
+visible = false
+
+[connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]
