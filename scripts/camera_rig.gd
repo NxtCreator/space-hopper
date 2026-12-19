@@ -33,5 +33,6 @@ func _physics_process(_delta: float) -> void:
 	pos += vel
 	global_position = pos
 	_update_range()
+	zoom = Vector2.ONE * (100.0 / cam_range)
 	
 	
