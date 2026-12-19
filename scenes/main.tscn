@@ -64,23 +64,6 @@ scale_amount_min = 2.0
 scale_amount_max = 4.0
 color_ramp = SubResource("Gradient_o6xl0")
 
-[node name="CPUParticles2D" type="CPUParticles2D" parent="." unique_id=1142224983]
-position = Vector2(374, 146)
-emitting = false
-amount = 60
-lifetime = 3.0
-one_shot = true
-speed_scale = 1.5
-explosiveness = 1.0
-spread = 180.0
-gravity = Vector2(0, 0)
-initial_velocity_min = 20.0
-initial_velocity_max = 20.0
-scale_amount_min = 3.0
-scale_amount_max = 3.0
-anim_speed_min = 0.7
-anim_speed_max = 0.7
-
 [node name="GoalPlanet" parent="." unique_id=432135301 instance=ExtResource("6_tefeu")]
 position = Vector2(752, 451)
 points = PackedVector2Array(-35, -60, 35, -60, 35, -35, 60, -35, 60, 35, 35, 35, 35, 60, -35, 60, -35, 35, -60, 35, -60, -35, -35, -35)

@@ -5,3 +5,17 @@
 [node name="GoalPlanet" unique_id=432135301 groups=["goal"] instance=ExtResource("1_77v0e")]
 points = PackedVector2Array(-40, 40, 0, -50, 40, 40)
 planetRects = Array[Rect2]([])
+
+[node name="CPUParticles2D" type="CPUParticles2D" parent="." index="1" unique_id=1905945149]
+emitting = false
+amount = 60
+lifetime = 3.0
+one_shot = true
+speed_scale = 1.5
+explosiveness = 1.0
+spread = 180.0
+gravity = Vector2(0, 0)
+initial_velocity_min = 20.0
+initial_velocity_max = 20.0
+scale_amount_min = 3.0
+scale_amount_max = 3.0
