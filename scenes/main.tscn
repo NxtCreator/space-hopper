@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://2gwtgw5xteto" path="res://scenes/aim_indicator.tscn" id="4_tbgi4"]
 [ext_resource type="PackedScene" uid="uid://bvg3t52kf2nmk" path="res://scenes/goal_planet.tscn" id="6_tefeu"]
 [ext_resource type="Script" uid="uid://b5xc2e3q77nsw" path="res://scripts/camera_rig.gd" id="7_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://clh2th8n1meq1" path="res://scenes/level_complete.tscn" id="8_tipki"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_62jd7"]
 
@@ -69,5 +70,7 @@ position = Vector2(752, 451)
 position = Vector2(740, 271)
 script = ExtResource("7_o6xl0")
 target = NodePath("../Ball")
+
+[node name="LevelComplete" parent="." unique_id=1033612337 instance=ExtResource("8_tipki")]
 
 [connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]
