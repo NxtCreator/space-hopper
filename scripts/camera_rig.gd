@@ -1,6 +1,7 @@
 extends Camera2D
 
 @export var target: Node2D
+@export var win := false
 
 var pos: Vector2
 var goal: Vector2
@@ -9,6 +10,11 @@ var cam_range := 100.0
 var range_rising := false
 
 func _update_range():
+	if win:
+		if cam_range > 25.0:
+			cam_range -= 0.1
+		return
+		
 	if range_rising  and cam_range < 100.0:
 		cam_range += 0.2
 	if not range_rising and cam_range > 50.0:
