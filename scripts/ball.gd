@@ -2,11 +2,18 @@ extends RigidBody2D
 
 @export var hop_strength := 4.0
 @export var max_drag := 200.0
+signal  goal_reached(goal: Node2D)
+
 var dragging := false
 var drag_start := Vector2.ZERO
 
 func get_hop() -> Vector2:
 	return (drag_start - get_viewport().get_mouse_position()).limit_length(max_drag)
+
+func lock() -> void:
+	set_process_input(false)
+	dragging = false
+	$AimIndicator.visible = false
 
 func _draw() -> void:
 	draw_circle(Vector2.ZERO, 10, Color.ORANGE_RED)
@@ -31,4 +38,4 @@ func _process(_delta: float) -> void:
 
 func _on_body_entered(body: Node) -> void:
 	if body.is_in_group("goal"):
-		body.celebrate()
+		goal_reached.emit(body)
