@@ -5,6 +5,18 @@ extends Camera2D
 var pos: Vector2
 var goal: Vector2
 var vel: Vector2
+var cam_range := 100.0
+var range_rising := false
+
+func _update_range():
+	if range_rising  and cam_range < 100.0:
+		cam_range += 0.2
+	if not range_rising and cam_range > 50.0:
+		cam_range -= 0.1
+	if cam_range > 50.0 and cam_range < 51.0:
+		range_rising = true
+	if cam_range > 99.0 and cam_range < 100.0:
+		range_rising = false
 
 func _ready() -> void:
 	pos = target.global_position
@@ -20,4 +32,6 @@ func _physics_process(_delta: float) -> void:
 	vel += acc
 	pos += vel
 	global_position = pos
+	_update_range()
+	
 	
