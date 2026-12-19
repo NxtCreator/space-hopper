@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bvg3t52kf2nmk"]
 
 [ext_resource type="PackedScene" uid="uid://cki77lrldej2m" path="res://scenes/planet.tscn" id="1_77v0e"]
+[ext_resource type="Script" uid="uid://c4so442figtyh" path="res://scripts/goal_planet.gd" id="2_4f2bj"]
 
 [node name="GoalPlanet" unique_id=432135301 groups=["goal"] instance=ExtResource("1_77v0e")]
-points = PackedVector2Array(-40, 40, 0, -50, 40, 40)
+script = ExtResource("2_4f2bj")
+points = PackedVector2Array(-35, -60, 35, -60, 35, -35, 60, -35, 60, 35, 35, 35, 35, 60, -35, 60, -35, 35, -60, 35, -60, -35, -35, -35)
 planetRects = Array[Rect2]([])
 
 [node name="CPUParticles2D" type="CPUParticles2D" parent="." index="1" unique_id=1905945149]

@@ -1,5 +1,7 @@
 extends AnimatableBody2D
 
+class_name Planet
+
 @export var planet_size := 1.0
 @export var base_gravity := 980.0
 @export var rotation_speed := 0.1
