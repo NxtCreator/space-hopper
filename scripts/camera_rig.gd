@@ -12,3 +12,12 @@ func _ready() -> void:
 	vel = Vector2.ZERO
 	
 	global_position = pos
+	
+func _physics_process(_delta: float) -> void:
+	goal = target.global_position
+	var pred := pos + vel * 20
+	var acc := (goal - pred) * 0.01
+	vel += acc
+	pos += vel
+	global_position = pos
+	
