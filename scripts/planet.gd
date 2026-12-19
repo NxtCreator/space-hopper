@@ -34,7 +34,7 @@ func _draw() -> void:
 	for rect in planetRects:
 		draw_rect(rect, Color.LIGHT_GRAY)
 	if points.size() >= 3:
-		draw_colored_polygon(points, Color.LIGHT_GRAY)
+		draw_colored_polygon(points, Color("#47d155"))
 
 func _physics_process(delta: float) -> void:
 	rotation += rotation_speed * delta

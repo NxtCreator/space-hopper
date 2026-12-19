@@ -83,5 +83,6 @@ anim_speed_max = 0.7
 
 [node name="GoalPlanet" parent="." unique_id=432135301 instance=ExtResource("6_tefeu")]
 position = Vector2(752, 451)
+points = PackedVector2Array(-35, -60, 35, -60, 35, -35, 60, -35, 60, 35, 35, 35, 35, 60, -35, 60, -35, 35, -60, 35, -60, -35, -35, -35)
 
 [connection signal="body_entered" from="Ball" to="Ball" method="_on_body_entered"]
